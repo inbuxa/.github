@@ -30,9 +30,9 @@ and threshold alerts; SCIM 2.0 provisioning from an identity provider; SQL
 read replicas with sharded blob and in-memory stores; and per-domain
 directories, so a domain can authenticate against its own LDAP, SQL or OIDC.
 
-Two ways in: a fresh installation, or a migration that moves an existing
-Stalwart server across — accounts, passwords, aliases, tenants, DNS records,
-certificates and mail — with nothing re-entered and nothing re-issued.
+Two ways in: a fresh installation, or a migration that brings each account's
+mail, calendars, contacts, filters and files across from the server you run
+now.
 
 ### 🛠 [inbuxa-admin](https://github.com/inbuxa/inbuxa-admin) &nbsp;·&nbsp; TypeScript &nbsp;·&nbsp; AGPL-3.0-only
 
@@ -44,14 +44,14 @@ It talks to the server over JMAP and OAuth like any other client, so it runs
 beside the server or on another machine entirely. The mail host itself serves
 no web interface.
 
-### 📬 [inbuxa-webmail](https://github.com/inbuxa/inbuxa-webmail) &nbsp;·&nbsp; TypeScript &nbsp;·&nbsp; AGPL-3.0-only
+### 📬 [inbuxa-webmail](https://github.com/inbuxa/inbuxa-webmail) &nbsp;·&nbsp; TypeScript &nbsp;·&nbsp; AGPL-3.0-or-later
 
 **The webmail.** A JMAP-only single-page client — mail, calendars, contacts,
 files and Sieve filters — in a disposable container that keeps nothing
 durable of its own.
 
-The inbuxa-specific fork of [ihasmail](https://github.com/Coffey-Labs/ihasmail),
-which continues on its own as a general client.
+Built on [ihasmail](https://github.com/Coffey-Labs/ihasmail), which continues
+on its own as a general client.
 
 ---
 
@@ -61,7 +61,7 @@ which continues on its own as a general client.
 |---|---|
 | inbuxa-server | AGPL-3.0-only |
 | inbuxa-admin | AGPL-3.0-only |
-| ihasmail-inbuxa | AGPL-3.0-or-later |
+| inbuxa-webmail | AGPL-3.0-or-later |
 
 Copyleft without exception — no open-core carve-outs, no source-available
 licenses, no relicensed "enterprise" tier. Running inbuxa means its users are
@@ -70,15 +70,20 @@ permissive one.
 
 ## Provenance
 
-inbuxa-server is a fork of Stalwart, copyright © Stalwart Labs LLC, taken
-under the AGPL-3.0-only half of its dual license, with upstream's copyright
-notices kept on every file they cover. inbuxa-admin is a fork of Stalwart's
-web interface on the same terms. A few upstream files carry code from other
+inbuxa's mail server and admin console began as branches of Stalwart's AGPL
+code, the server at v0.16 and the console at v1.0.11. Features that code
+didn't include were rebuilt clean-room from public sources, and the webmail is
+built on [ihasmail](https://github.com/Coffey-Labs/ihasmail), another Coffey
+Labs project. inbuxa has been developed independently since, and the full
+record is on the [provenance page](https://docs.inbuxa.org/provenance/).
+
+The code from Stalwart, copyright © Stalwart Labs LLC, is taken under the
+AGPL-3.0-only half of its dual license, with upstream's copyright notices kept
+on every file they cover. A few upstream files carry code from other
 projects under MIT or BSD licenses, reproduced with their notices in each
 repository's `THIRD-PARTY.md`.
 
 Stalwart is a trademark of Stalwart Labs LLC. inbuxa is not affiliated with or
 endorsed by them.
 
-ihasmail-inbuxa is a fork of [ihasmail](https://github.com/Coffey-Labs/ihasmail),
-which is Coffey Labs' own and keeps its AGPL-3.0-or-later terms here.
+inbuxa-webmail keeps ihasmail's AGPL-3.0-or-later terms.
